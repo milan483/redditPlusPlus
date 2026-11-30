@@ -62,7 +62,7 @@ function renderSettingsWindow(win: Window, context: any) {
     addSettingOptions(`Redirect`, `Behavior when visiting old.reddit pages`, settings.REDIRECT_MODE);
 
     addSubtitle(`Voting`);
-    addSettingToggle(`Hide votes and scores`, `Hide vote controls and displayed scores while keeping voting interactive`, settings.HIDE_VOTES);
+    addSettingToggle(`Hide vote scores`, `Hide displayed post and comment vote counts while keeping voting controls visible`, settings.HIDE_VOTES);
 
     addSubtitle(`Content`);
     addGotoButton(`Filters`, `Hide posts and comments using regular expressions`, filtersWindow);

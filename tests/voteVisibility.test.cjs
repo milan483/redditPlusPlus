@@ -15,31 +15,41 @@ const comments = readSource('src/modules/comments/comments.ts');
 const settings = readSource('src/modules/settings/settings.ts');
 const settingsWindow = readSource('src/modules/settings/settingsWindow.ts');
 
-test('vote controls are visually hidden without disabling interaction', () => {
-    assert.match(voteStyles, /shreddit-vote-animations/);
-    assert.match(voteStyles, /button\[upvote\]/);
-    assert.match(voteStyles, /button\[downvote\]/);
-    assert.match(voteStyles, /opacity:\s*0\s*!important/);
-    assert.match(voteStyles, /shreddit-vote-animations:focus-within/);
-    assert.match(voteStyles, /opacity:\s*1\s*!important/);
-    assert.doesNotMatch(voteStyles, /display\s*:\s*none|visibility\s*:\s*hidden|pointer-events\s*:\s*none/i);
+test('only vote scores are hidden; voting controls remain visible', () => {
+    const styles = `${voteStyles}\n${commentVoteStyles}`;
+
+    assert.match(styles, /shreddit-vote-animations\s+faceplate-number/);
+    assert.doesNotMatch(styles, /(?:^|,)\s*shreddit-vote-animations\s*(?:,|\{)/m);
+    assert.doesNotMatch(styles, /button\[upvote\]|button\[downvote\]/);
+    assert.doesNotMatch(styles, /display\s*:\s*none|visibility\s*:\s*hidden|pointer-events\s*:\s*none/i);
 });
 
-test('post vote scores are hidden through the dedicated score slot', () => {
-    assert.match(voteStyles, /shreddit-post\s+\[slot=['"]vote-number['"]\]/);
+test('post score selectors are scoped to vote widgets', () => {
+    assert.match(voteStyles, /\[data-post-click-location=['"]vote['"]\]\s+faceplate-number/);
+    assert.match(voteStyles, /\[slot=['"]vote-button['"]\]\s+faceplate-number/);
+    assert.doesNotMatch(voteStyles, /shreddit-post\s+\[slot=['"]vote-number['"]\]/);
 });
-test('comment scores are hidden in the comment action-row shadow root', () => {
-    assert.match(commentVoteStyles, /faceplate-number/);
+
+test('comment scores are scoped to the comment vote widget', () => {
+    assert.match(commentVoteStyles, /shreddit-vote-animations\s+faceplate-number/);
     assert.match(voteModule, /commentVoteCss\.register\(root\)/);
-    assert.doesNotMatch(commentVoteStyles, /display\s*:\s*none|visibility\s*:\s*hidden|pointer-events\s*:\s*none/i);
-});
-
-test('post and comment shadow roots receive the vote styles', () => {
-    assert.match(posts, /registerPostVoteStyles\(shadowRoot\)/);
     assert.match(comments, /registerCommentVoteStyles\(actionRowShadowRoot\)/);
 });
 
-test('hide votes is enabled by default and exposed in settings', () => {
+test('post vote styles cover existing and dynamically added feed cards', () => {
+    assert.match(voteModule, /document\.querySelectorAll\('shreddit-post'\)/);
+    assert.match(voteModule, /new MutationObserver/);
+    assert.match(voteModule, /node\.querySelectorAll\('shreddit-post'\)/);
+    assert.match(voteModule, /dynamic\(\(\) => post\.shadowRoot/);
+    assert.match(posts, /registerPostVoteStyles\(shadowRoot\)/);
+});
+
+test('post and comment shadow roots are registered only once', () => {
+    assert.match(voteModule, /registeredPostRoots\.has\(root\)/);
+    assert.match(voteModule, /registeredCommentRoots\.has\(root\)/);
+});
+
+test('hide vote scores is enabled by default and exposed in settings', () => {
     assert.match(settings, /HIDE_VOTES\s*=\s*new SettingBoolProperty\(`hideVotes`,\s*true\)/);
-    assert.match(settingsWindow, /settings\.HIDE_VOTES/);
+    assert.match(settingsWindow, /Hide vote scores/);
 });

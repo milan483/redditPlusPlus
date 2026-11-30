@@ -1,21 +1,9 @@
 /*
- * Keep the native vote controls in the layout and hit-testing tree.
- * opacity hides their appearance without removing their click handlers.
- * Keyboard focus reveals the controls so they remain discoverable.
+ * Hide only the numerical score inside Reddit's vote widget.
+ * Keep the native upvote/downvote buttons visible and interactive.
  */
-shreddit-vote-animations,
-button[upvote],
-button[downvote] {
-    opacity: 0 !important;
-}
-
-shreddit-vote-animations:focus-within,
-button[upvote]:focus-visible,
-button[downvote]:focus-visible {
-    opacity: 1 !important;
-}
-
-/* Reddit renders post scores in this light-DOM slot. */
-shreddit-post [slot='vote-number'] {
+shreddit-vote-animations faceplate-number,
+[data-post-click-location='vote'] faceplate-number,
+[slot='vote-button'] faceplate-number {
     opacity: 0 !important;
 }
