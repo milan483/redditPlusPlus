@@ -2,18 +2,18 @@ const { author, repository, version } = require('../package.json');
 
 module.exports = {
     name: {
-        $: 'Reddit++',
-        ru: 'Reddit++'
+        $: 'Reddit++ (Vote Hidden Fork)',
+        ru: 'Reddit++ (Vote Hidden Fork)'
     },
     description: {
-        $: 'Upgrade your Reddit experience: remove annoying elements, make the UI cleaner and user-friendly, and enjoy powerful features like keyword filtering — highly customizable to fit your needs.',
-        ru: 'Множество улучшений Reddit: удаление раздражающих элементов, более удобный интерфейс и продвинутые функции вроде фильтрации по ключевым словам с гибкой настройкой под ваши нужды.'
+        $: 'Enhance Reddit with customizable UI improvements. This fork also hides vote controls and score counts by default while keeping voting interactive.',
+        ru: 'Улучшения интерфейса Reddit с гибкими настройками. Эта версия также скрывает кнопки голосования и оценки, сохраняя возможность голосовать.'
     },
-    namespace: 'RedditPlusPlus',
+    namespace: 'RedditPlusPlus-VoteHidden',
     version: version,
     author: author,
     require: [],
-    icon: 'https://raw.githubusercontent.com/lnm95/redditPlusPlus/main/public/icon/redditPlusPlusIcon.png',
+    icon: 'https://raw.githubusercontent.com/milan483/redditPlusPlus/main/public/icon/redditPlusPlusIcon.png',
     source: repository.url,
     license: 'MIT',
     match: ['*://*.reddit.com/*'],

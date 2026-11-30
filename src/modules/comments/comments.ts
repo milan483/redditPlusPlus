@@ -9,6 +9,7 @@ import { filterComment } from '../filters/filters';
 import { lightbox } from '../images/customLightbox';
 import { settings } from '../settings/settings';
 import { UserInfoElements, renderUserInfo } from '../users/userInfo';
+import { registerCommentVoteStyles } from '../voteVisibility';
 import { renderContextMenu } from './contextMenu';
 import { renderGuidlines } from './guidelines';
 import { renderMoreReplies } from './moreReplies';
@@ -273,6 +274,11 @@ export async function renderComment(comment: Element) {
 
 async function waitActionRow(comment: Element) {
     const actionRow = await observeChildren(comment.querySelector(`div[slot="actionRow"]`)!);
+    const actionRowShadowRoot = await dynamic(() => actionRow.querySelector(`shreddit-comment-action-row`)?.shadowRoot, MAX_LOAD_LAG);
+
+    if (actionRowShadowRoot) {
+        registerCommentVoteStyles(actionRowShadowRoot);
+    }
 
     renderCollapseAward(comment, ContentType.Comment);
 
