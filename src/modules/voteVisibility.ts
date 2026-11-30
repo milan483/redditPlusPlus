@@ -66,6 +66,5 @@ export function registerCommentVoteStyles(root: ShadowRoot) {
     if (settings.HIDE_VOTES.isDisabled() || registeredCommentRoots.has(root)) return;
 
     registeredCommentRoots.add(root);
-    voteCss.register(root);
     commentVoteCss.register(root);
 }
