@@ -128,6 +128,9 @@ class SettingsManager {
     public REDIRECT_MODE = new SettingDropdownProperty(`redirectMode`, Object.values(RedirectMode), 1);
     public USER_SEARCH_SHORTCUTS = new SettingBoolProperty(`userSearchShortcuts`, false);
 
+    // voting
+    public HIDE_VOTES = new SettingBoolProperty(`hideVotes`, true);
+
     public REMOVE_LEFT_SIDEBAR = new SettingBoolProperty(`removeLeftSidebar`, false);
     public REMOVE_RIGHT_SIDEBAR = new SettingBoolProperty(`removeRightSidebar`, false);
 

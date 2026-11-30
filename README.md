@@ -1,26 +1,33 @@
 # Reddit++
 
-A script that enhances the new Reddit interface and provides flexible customization options.
+A fork of [lnm95/redditPlusPlus](https://github.com/lnm95/redditPlusPlus), a script that enhances the new Reddit interface and provides flexible customization options.
+
+## Fork changes
+
+-   Adds a `Hide vote scores` setting, enabled by default. Vote controls remain visible and interactive; only their numerical scores are hidden.
+-   Hides post, comment, Recent Posts, and profile Overview vote scores without removing or disabling Reddit's voting controls.
 
 <details>
     <summary>🗨️ Feed page</summary>
-    <img width="820" src="https://raw.githubusercontent.com/lnm95/redditPlusPlus/main/public/screenshots/readme/feed.png" alt="Feed page">
+    <img width="820" src="https://raw.githubusercontent.com/milan483/redditPlusPlus/main/public/screenshots/readme/feed.png" alt="Feed page">
 </details>
 
 <details>
     <summary>💬 Comments page</summary>
-    <img width="820" src="https://raw.githubusercontent.com/lnm95/redditPlusPlus/main/public/screenshots/readme/comments.png" alt="Comments page">
+    <img width="820" src="https://raw.githubusercontent.com/milan483/redditPlusPlus/main/public/screenshots/readme/comments.png" alt="Comments page">
 </details>
 
 <details>
     <summary>⚙️ The script settings</summary>
-    <img width="820" src="https://raw.githubusercontent.com/lnm95/redditPlusPlus/main/public/screenshots/readme/settings.png" alt="The script settings">
+    <img width="820" src="https://raw.githubusercontent.com/milan483/redditPlusPlus/main/public/screenshots/readme/settings.png" alt="The script settings">
 </details>
 
 ## Usage
 
-1. Install `Tampermonkey`, `Violentmonkey` or any other userscript manager.
-2. Go to [the script homepage](https://greasyfork.org/en/scripts/490046-reddit) and click **Install**.
+1. Install `Tampermonkey`, `Violentmonkey` or another userscript manager.
+2. Run `npm ci` and `npm run build`, then install `dist/redditPlusPlus.user.js` in your userscript manager.
+
+The [GreasyFork listing](https://greasyfork.org/en/scripts/490046-reddit) is the upstream version, not this fork.
 
 ## Development
 

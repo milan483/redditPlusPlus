@@ -15,6 +15,7 @@ import { settings } from '../settings/settings';
 import { FlairData, renderFlair } from '../subs/flair';
 import { pp_log } from '../toaster';
 import { renderUserInfo } from '../users/userInfo';
+import { registerPostVoteStyles } from '../voteVisibility';
 
 import unwrapButtonSvg from '@resources/postUnwrapButton.svg';
 
@@ -87,6 +88,7 @@ export async function renderPost(post: Element) {
     }
 
     postsCss.register(shadowRoot);
+    registerPostVoteStyles(shadowRoot);
     bookmarksCss.register(shadowRoot);
 
     renderPostFlair(post);

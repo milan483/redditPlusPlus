@@ -13,12 +13,13 @@
         "format": "prettier -w ./",
         "debug": "webpack --config config/webpack.config.dev.cjs",
         "build": "webpack --config config/webpack.config.prod.cjs ",
+        "test": "node --test tests/voteVisibility.test.cjs",
         "prepare": "husky install",
         "lint-staged": "lint-staged"
     },
     "repository": {
         "type": "git",
-        "url": "https://github.com/lnm95/redditPlusPlus"
+        "url": "https://github.com/milan483/redditPlusPlus"
     },
     "private": true,
     "lint-staged": {

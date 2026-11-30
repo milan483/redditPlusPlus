@@ -1,0 +1,9 @@
+/*
+ * Hide only the numerical score inside Reddit's vote widget.
+ * Keep the native upvote/downvote buttons visible and interactive.
+ */
+shreddit-vote-animations faceplate-number,
+[data-post-click-location='vote'] faceplate-number,
+[slot='vote-button'] faceplate-number {
+    opacity: 0 !important;
+}

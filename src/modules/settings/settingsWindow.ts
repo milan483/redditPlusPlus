@@ -61,6 +61,9 @@ function renderSettingsWindow(win: Window, context: any) {
     addSettingOptions(`Awards`, `Collapse awards for non-upvoted posts and comments or remove them completely`, settings.COLLAPSE_AWARDS);
     addSettingOptions(`Redirect`, `Behavior when visiting old.reddit pages`, settings.REDIRECT_MODE);
 
+    addSubtitle(`Voting`);
+    addSettingToggle(`Hide vote scores`, `Hide post, comment, Recent Posts, and profile Overview vote counts while keeping voting controls visible`, settings.HIDE_VOTES);
+
     addSubtitle(`Content`);
     addGotoButton(`Filters`, `Hide posts and comments using regular expressions`, filtersWindow);
     addSettingToggle(`Hidden posts history`, `Show recently hidden posts`, settings.SHOW_FILTERED_CONTENT);
