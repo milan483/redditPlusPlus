@@ -9,6 +9,7 @@ function readSource(path) {
 
 const voteStyles = readSource('src/modules/voteVisibility.less');
 const commentVoteStyles = readSource('src/modules/commentVoteVisibility.less');
+const recentPostVoteStyles = readSource('src/modules/recentPostVoteVisibility.less');
 const voteModule = readSource('src/modules/voteVisibility.ts');
 const posts = readSource('src/modules/posts/posts.ts');
 const comments = readSource('src/modules/comments/comments.ts');
@@ -44,6 +45,27 @@ test('post vote styles cover existing and dynamically added feed cards', () => {
     assert.match(posts, /registerPostVoteStyles\(shadowRoot\)/);
 });
 
+test('Recent Posts hides its upvote score without hiding the comment count', () => {
+    assert.match(recentPostVoteStyles, /\.text-secondary-plain-weak\.text-12\s*>\s*faceplate-number:first-of-type/);
+    assert.match(recentPostVoteStyles, /opacity\s*:\s*0\s*!important/);
+    assert.doesNotMatch(recentPostVoteStyles, /faceplate-number:nth-of-type\(2\)|faceplate-number:not\(:first-of-type\)/);
+});
+
+test('Recent Posts styles are registered in the document light DOM', () => {
+    assert.match(voteModule, /recentPostVoteCss\.addStyle\(recentPostStyle\)/);
+    assert.match(voteModule, /recentPostVoteCss\.register\(document\)/);
+    assert.doesNotMatch(voteModule, /recentPosts\.shadowRoot|registerRecentPostsElement/);
+});
+
+test('profile Overview comment action rows receive vote styles', () => {
+    assert.ok(voteModule.includes("document.querySelectorAll('shreddit-comment-action-row')"));
+    assert.ok(voteModule.includes('registerCommentActionRowsInNode(node)'));
+    assert.ok(voteModule.includes("node.matches('shreddit-comment-action-row')"));
+    assert.ok(voteModule.includes("node.querySelectorAll('shreddit-comment-action-row')"));
+    assert.ok(voteModule.includes('dynamic(() => actionRow.shadowRoot'));
+    assert.ok(voteModule.includes('registerCommentVoteStyles(root)'));
+});
+
 test('post and comment shadow roots are registered only once', () => {
     assert.match(voteModule, /registeredPostRoots\.has\(root\)/);
     assert.match(voteModule, /registeredCommentRoots\.has\(root\)/);
@@ -52,4 +74,6 @@ test('post and comment shadow roots are registered only once', () => {
 test('hide vote scores is enabled by default and exposed in settings', () => {
     assert.match(settings, /HIDE_VOTES\s*=\s*new SettingBoolProperty\(`hideVotes`,\s*true\)/);
     assert.match(settingsWindow, /Hide vote scores/);
+    assert.match(settingsWindow, /Recent Posts/);
+    assert.match(settingsWindow, /profile Overview/);
 });

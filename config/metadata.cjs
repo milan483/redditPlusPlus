@@ -6,8 +6,8 @@ module.exports = {
         ru: 'Reddit++ (Vote Hidden Fork)'
     },
     description: {
-        $: 'Enhance Reddit with customizable UI improvements. This fork hides post and comment vote scores by default while keeping voting controls visible and interactive.',
-        ru: 'Улучшения интерфейса Reddit с гибкими настройками. Эта версия скрывает оценки постов и комментариев, сохраняя видимость и работу кнопок голосования.'
+        $: 'Enhance Reddit with customizable UI improvements. This fork hides post, comment, Recent Posts, and profile Overview vote scores by default while keeping voting controls visible and interactive.',
+        ru: 'Улучшения интерфейса Reddit с гибкими настройками. Эта версия скрывает оценки постов, комментариев, недавних публикаций и обзора профиля, сохраняя видимость и работу кнопок голосования.'
     },
     namespace: 'RedditPlusPlus-VoteHidden',
     version: version,

@@ -5,7 +5,7 @@ A fork of [lnm95/redditPlusPlus](https://github.com/lnm95/redditPlusPlus), a scr
 ## Fork changes
 
 -   Adds a `Hide vote scores` setting, enabled by default. Vote controls remain visible and interactive; only their numerical scores are hidden.
--   Hides post and comment vote scores without removing or disabling Reddit's voting controls.
+-   Hides post, comment, Recent Posts, and profile Overview vote scores without removing or disabling Reddit's voting controls.
 
 <details>
     <summary>🗨️ Feed page</summary>
